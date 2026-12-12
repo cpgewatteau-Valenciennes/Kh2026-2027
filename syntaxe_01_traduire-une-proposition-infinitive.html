@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SYNT 01 – Traduire une proposition infinitive</title>
+<meta name="claude:search" content="Exercice de latin en vingt phrases sur les propositions infinitives : on souligne le verbe conjugué, on colore l’infinitif selon son temps et sa voix, on place les crochets, on entoure les groupes prépositionnels et on colore les cas dont l’accusatif sujet. Deux essais par phrase, puis corrigé et rappel de la concordance des temps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--parch:#f7f0df;--paper:#fffaf0;--card2:#fff;--ink:#2f2419;--mut:#5b4a38;--burg:#7b2230;--onb:#fff;--line:#dccfb4;--good:#3f6b2e;--no:#b5534a;
+--pr-a:#8ec1f0;--pr-p:#d3e6f8;--pf-a:#f4a261;--pf-p:#fbdcbd;--fu-a:#7fc79a;--fu-p:#d0ecd9;
+--nom:#d9ebcf;--voc:#fbe3c8;--acc:#f6d3d0;--accs:#ee9a92;--gen:#fdf1b8;--dat:#cfe3f5;--abl:#e6d9f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--parch:#1c1a18;--paper:#262320;--card2:#2f2b27;--ink:#efe8dc;--mut:#b9ad9c;--burg:#e59aa6;--onb:#1c1a18;--line:#4a443c;--good:#8fd07a;--no:#f0908a;
+--pr-a:#2f6aa6;--pr-p:#27425e;--pf-a:#b8662a;--pf-p:#5c3b22;--fu-a:#2f7d52;--fu-p:#254636;
+--nom:#3b5a2f;--voc:#6b4a25;--acc:#6b3430;--accs:#a8453d;--gen:#6b5f1c;--dat:#2c4f73;--abl:#4c3a66}}
+:root[data-theme="dark"]{--parch:#1c1a18;--paper:#262320;--card2:#2f2b27;--ink:#efe8dc;--mut:#b9ad9c;--burg:#e59aa6;--onb:#1c1a18;--line:#4a443c;--good:#8fd07a;--no:#f0908a;
+--pr-a:#2f6aa6;--pr-p:#27425e;--pf-a:#b8662a;--pf-p:#5c3b22;--fu-a:#2f7d52;--fu-p:#254636;
+--nom:#3b5a2f;--voc:#6b4a25;--acc:#6b3430;--accs:#a8453d;--gen:#6b5f1c;--dat:#2c4f73;--abl:#4c3a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;padding:16px 14px 48px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:1.45rem;color:var(--burg);margin:.2rem 0 .5rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.how{background:var(--card2);border:2px solid var(--burg);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.how ol{margin:.3rem 0;padding-left:1.2rem}.how li{margin:.3rem 0}
+.sub{margin:.5rem 0 .3rem;color:var(--mut);font-size:.92rem}
+button,select{font:inherit;color:var(--ink)}
+.tools,.inf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools button,.inf button,.cases button{min-height:46px;padding:6px 8px;border:2px solid var(--line);background:var(--card2);border-radius:8px;font-size:.9rem;cursor:pointer;line-height:1.2;text-align:left}
+.tools button small{display:block;color:var(--mut);font-size:.76rem}
+.inf button[data-id$="-p"]{border-style:dashed;border-color:var(--mut)}
+.cases{display:flex;flex-wrap:wrap;gap:6px}
+.cases button{text-align:center;min-height:42px}
+button[aria-pressed="true"]{border-color:var(--burg)!important;outline:3px solid var(--burg)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#sel{flex:1;min-height:44px;border:1px solid var(--burg);border-radius:8px;background:var(--card2);padding:0 8px}
+.sentence{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;font-style:italic;font-size:1.25rem;margin:.4rem 0}
+.sentence button{min-height:44px;padding:4px 8px;border:2px solid transparent;background:transparent;border-radius:6px;font:inherit;font-style:italic;cursor:pointer}
+.sentence button.v{border-bottom:4px solid var(--burg);border-radius:0}
+.sentence button.ps{border:2px dashed var(--mut)}
+.sentence button.i{border-color:var(--mut)}
+.sentence button.gap{padding:4px 2px;min-width:22px;color:var(--mut);border:1px dashed var(--line);font-style:normal}
+.sentence button.p{outline:2px dashed var(--burg)}
+.ov{display:inline-flex;gap:2px;border:2px solid var(--burg);border-radius:999px;padding:0 6px}
+.br{color:var(--burg);font-weight:bold;font-style:normal;font-size:1.6rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.6rem}
+.act{min-height:44px;padding:6px 16px;border:0;border-radius:8px;background:var(--burg);color:var(--onb);cursor:pointer}
+.act.alt{background:var(--card2);color:var(--burg);border:1px solid var(--burg)}
+.voc{margin:.8rem 0 0;padding:.6rem 0 0 1.1rem;border-top:1px solid var(--line);font-size:.92rem}
+.voc li.rd{color:#d4283a}
+.fb .ck{margin:.3rem 0;font-size:.95rem}.good{color:var(--good)}.no{color:var(--no)}
+.fbl{margin:.3rem 0;padding-left:1.2rem;font-size:.95rem}.fbl li{margin:.25rem 0}
+.tr{color:var(--burg);font-weight:bold}
+details summary{cursor:pointer}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.ax{color:var(--mut);font-size:.85rem}
+.col{border:2px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.88rem;line-height:1.35}
+.col h4{margin:0 0 4px;font-size:.95rem;padding:2px 0;border-radius:6px}
+.col.me{border-color:var(--burg);outline:3px solid var(--burg)}
+.col em{display:block;color:var(--mut)}
+.chip{display:inline-block;border-radius:6px;padding:0 6px;margin:2px 1px}
+.leg{font-size:.88rem;color:var(--mut);margin:6px 0 0}
+.fiche h3{font-size:1rem;color:var(--burg);margin:16px 0 4px}
+.fiche p,.fiche li{font-size:.95rem;margin:.3rem 0}
+.fiche ol,.fiche ul{padding-left:1.2rem;margin:.3rem 0}
+.wrap{overflow-x:auto}
+.fiche table{border-collapse:collapse;width:100%;min-width:480px;font-size:.88rem;margin:6px 0}
+.fiche th,.fiche td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+.fiche th{background:var(--card2)}
+.home-fab{position:fixed;top:14px;left:14px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#B9812A,#6B1E23);color:#fff;font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:.82rem;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+@media (max-width:480px){.home-fab{font-size:.72rem;padding:6px 10px;top:8px;left:8px}}
+main{padding-top:44px}
+</style>
+</head>
+<body>
+<a class="home-fab" href="https://cpgewatteau-valenciennes.github.io/Kh2026-2027/index.html">🏠 Accueil du site</a>
+<main>
+<h1>Traduire une proposition infinitive</h1>
+<div class="how">
+<b>Comment faire ?</b>
+<ol>
+<li><b>Choisis un outil</b>, puis <b>touche les mots</b> de la phrase.</li>
+<li><b>Verbe conjugué</b> : souligne-le, sans l’analyser. <b>Infinitif</b> : choisis la couleur qui correspond à son temps et à sa voix (bleu = présent, orange = parfait, vert = futur ; foncé = actif, clair en pointillés = passif). Pour un infinitif en deux mots, <b>touche un seul des mots</b> : toute la forme se colore. <b>Crochets</b> : encadre la proposition infinitive, de son sujet à son infinitif.</li>
+<li><b>Cas</b> : colorie les noms et les adjectifs, sans oublier l’<b>accusatif sujet de l’infinitive</b> (le groupe sujet comprend ses adjectifs et ses compléments du nom).</li>
+<li><b>Groupes prépositionnels</b> : si un accusatif ou un ablatif vient après une préposition (<i>ab hostibus</i>, <i>ante proelium</i>), il fait partie d’un groupe prépositionnel. <b>Entoure le groupe</b> avec l’outil ovale et colorie quand même le nom selon son cas. Ce nom n’est ni le sujet de l’infinitive ni un COD.</li>
+<li>Appuie sur <b>Vérifier</b>. Tu as <b>deux essais</b> : si une erreur reste après le second, le corrigé s’affiche.</li>
+</ol>
+</div>
+<details class="card fiche" id="fiche">
+<summary><b>Fiche de révisions (d’après le cours)</b></summary>
+<h3>1. Qu’est-ce qu’une proposition infinitive ?</h3>
+<p>Une subordonnée <b>complétive</b>, très courante en latin : elle complète le verbe de la principale (souvent comme COD). Trois caractéristiques :</p>
+<ol><li>Pas de conjonction de subordination : elle dépend directement du <b>verbe introducteur</b>.</li><li>Son groupe sujet est à l’<b>accusatif</b>, pas au nominatif.</li><li>Son verbe est à l’<b>infinitif</b> : son temps exprime le rapport chronologique avec la principale.</li></ol>
+<p><i>Credo [Marcum venire].</i> → « Je crois [que Marcus vient] ». <i>credo</i> : verbe introducteur ; <i>Marcum</i> : sujet (accusatif) ; <i>venire</i> : infinitif présent.</p>
+<h3>2. Après quels verbes la trouve-t-on ?</h3>
+<div class="wrap"><table><tr><th>Famille</th><th>Exemples</th></tr>
+<tr><td>Déclaratifs, de parole</td><td><i>dico, narro, nuntio, respondeo</i></td></tr>
+<tr><td>Opinion</td><td><i>credo, puto, existimo</i></td></tr>
+<tr><td>Connaissance</td><td><i>scio, intellego, cognosco, video</i></td></tr>
+<tr><td>Sentiment (certains)</td><td><i>gaudeo, doleo</i> ; on trouve aussi <i>quod</i> + indicatif ou subjonctif</td></tr>
+<tr><td>Volonté (certains)</td><td><i>volo, nolo, cupio, iubeo</i> ; même sujet → infinitif seul (<i>volo venire</i>)</td></tr>
+<tr><td>Impersonnels (certains)</td><td><i>constat, apparet, oportet, necesse est</i></td></tr></table></div>
+<p>Le Gaffiot précise en général la construction avec la mention [avec prop. inf.] et indique si cela influence le sens du verbe. La liste est indicative : à compléter avec la fiche de vocabulaire.</p>
+<h3>3. Former l’infinitif</h3>
+<div class="wrap"><table><tr><th></th><th>Actif</th><th>Passif</th></tr>
+<tr><td><b>Présent</b></td><td>Donné dans les temps primitifs : 1 <i>-are</i> ; 2, 3, 3M <i>-ere</i> ; 4 <i>-ire</i> (<i>amare, monere, legere, capere, audire</i>)</td><td>Pour 1, 2, 4 : <i>-re</i> → <i>-ri</i> (<i>amari, moneri, audiri</i>). Pour 3, 3M : <i>-ere</i> → <i>-i</i> (<i>legi, capi</i>). Attention : risque de confusion avec la 1re pers. du sg du parfait.</td></tr>
+<tr><td><b>Parfait</b></td><td>Radical du parfait + <i>-isse</i> : <i>amavisse, dixisse, dedisse</i> (quelle que soit la conjugaison)</td><td>PPP à l’accusatif + <i>esse</i>, accordé en genre et en nombre avec le sujet de l’infinitive : <i>amatum, -am, -um esse ; amatos, -as, -a esse</i></td></tr>
+<tr><td><b>Futur</b></td><td>Participe futur à l’accusatif + <i>esse</i>, accordé avec le sujet de l’infinitive : <i>amaturum, -am, -um esse ; amaturos, -as, -a esse</i></td><td>Supin (invariable) + <i>iri</i> : <i>amatum iri</i> (infinitif rarement employé)</td></tr></table></div>
+<h3>4. La concordance des temps</h3>
+<p>Le temps de l’infinitif se règle sur le verbe de la principale : <b>parfait</b> = antériorité ; <b>présent</b> = simultanéité ; <b>futur</b> = postériorité.</p>
+<div class="wrap"><table><tr><th></th><th>Principale au présent ou au futur (<i>dico, dicam</i>)</th><th>Principale au passé (<i>dicebam, dixi, dixeram</i>)</th></tr>
+<tr><td><b>Antériorité</b></td><td><i>te credidisse</i> : que tu as cru / tu croyais<br><i>te creditum/am esse</i> : que tu as été cru(e)</td><td><i>te credidisse</i> : que tu avais cru<br><i>te creditum/am esse</i> : que tu avais été cru(e)</td></tr>
+<tr><td><b>Simultanéité</b></td><td><i>te credere</i> : que tu crois<br><i>te credi</i> : que tu es cru(e)</td><td><i>te credere</i> : que tu croyais<br><i>te credi</i> : que tu étais cru(e)</td></tr>
+<tr><td><b>Postériorité</b></td><td><i>te crediturum/am esse</i> : que tu croiras<br><i>te creditum iri</i> : que tu seras cru(e)</td><td><i>te crediturum/am esse</i> : que tu croirais<br><i>te creditum iri</i> : que tu serais cru(e)</td></tr></table></div>
+<h3>5. Sujet à la 3e personne : <i>is</i> ou <i>se</i> ?</h3>
+<ul><li><b>Sujet différent</b> du verbe introducteur : <i>is, ea, id</i> à l’accusatif (<i>eum, eam, id, eos, eas, ea</i>). <i>Dominus dicit [eum esse laetum].</i> : le maître dit qu’il (l’esclave) est joyeux.</li>
+<li><b>Même sujet</b> que le verbe introducteur : pronom réfléchi <i>se</i>, identique au singulier et au pluriel. <i>Dominus dicit [se esse laetum].</i> : le maître dit qu’il (lui-même) est joyeux. <i>Pueri dicunt [se laetos esse].</i> : les enfants disent qu’ils sont joyeux.</li></ul>
+<h3>6. Méthode : traduire en 4 étapes</h3>
+<ol><li>Repérer le <b>verbe introducteur</b> (déclaratif, d’opinion, de connaissance…).</li><li>Repérer l’<b>accusatif + l’infinitif</b> : ils forment la proposition, sans conjonction.</li><li>Identifier le <b>temps (et la voix)</b> de l’infinitif.</li><li><b>Traduire</b> : verbe principal + <i>que</i> + sujet de l’infinitive + verbe de l’infinitive, à transposer au mode et au temps voulus en français.</li></ol>
+<p>Pour éviter les fautes de temps, ajoute mentalement « en ce moment », « autrefois » ou « à l’avenir ». Exemple : <i>Sciebam [Caesarem Romam venturum esse].</i></p>
+<h3>7. Rappels des exercices</h3>
+<ul>
+<li><b>Groupe prépositionnel</b> : un accusatif ou un ablatif après une préposition n’est ni sujet de l’infinitive ni COD. <b>Complément d’agent : <i>a / ab</i> + ablatif.</b></li>
+<li><b>Deux accusatifs</b> (sujet et COD, sans préposition) : si aucune ambiguïté n’est possible, l’ordre est libre ; sinon, l’accusatif sujet se place <b>en premier</b>.</li>
+<li><b>Attributs</b> : ils font partie du groupe sujet et s’accordent avec lui en cas, genre et nombre.</li>
+<li><b>Verbe de sentiment ou de volonté</b> : en français, la subordonnée est au <b>subjonctif</b>.</li>
+<li><b>Après que</b> : en français, un <u>temps composé</u> de l’indicatif.</li>
+<li><b>Verbe introducteur au passé</b> : subjonctif imparfait (ou plus-que-parfait pour l’antériorité) attendu à l’écrit ; n’oublie pas l’accent circonflexe (« qu’il vînt »). Le présent est admis oralement après un passé composé, mais sanctionné ; il vaut mieux qu’un barbarisme.</li>
+</ul>
+</details>
+<div class="nav"><button class="act alt" id="prev">◀</button><select id="sel" aria-label="Choisir une phrase"></select><button class="act alt" id="next">▶</button></div>
+<div class="card">
+<p class="sub" style="margin-top:0"><b>Outils</b></p>
+<div class="tools" id="tools"></div>
+<p class="sub"><b>Infinitif</b> : un temps et une voix, une couleur.</p>
+<div class="inf" id="inf"></div>
+<p class="sub"><b>Identifier le cas</b> : choisis une couleur, puis touche le nom ou l’adjectif.</p>
+<div class="cases" id="cases"></div>
+</div>
+<div class="card">
+<div class="sentence" id="sent"></div>
+<ul class="voc" id="voc"></ul>
+<div class="row"><button class="act" id="chk">Vérifier</button><button class="act alt" id="und">Annuler</button><button class="act alt" id="sol">Voir le corrigé</button><button class="act alt" id="rst">Recommencer</button></div>
+<div class="fb" id="fb"></div>
+</div>
+<details class="card" id="cc">
+<summary><b>Rappel : concordance des temps</b></summary>
+<p class="sub">Le temps de l’infinitif se règle sur le <b>verbe introducteur</b>, jamais sur « aujourd’hui ».</p>
+<div class="row" style="margin:0 0 6px"><button class="act alt" id="c0">Verbe introducteur au présent</button><button class="act alt" id="c1">Verbe introducteur au passé</button></div>
+<div id="tl"></div>
+<p class="leg">La voix (actif ou passif) ne change rien à la chronologie : <i>captum iri</i> et <i>capturum esse</i> sont tous deux postérieurs.</p>
+</details>
+</main>
+<script>
+const CASES=[["nom","Nominatif"],["voc","Vocatif"],["acc","Accusatif"],["accs","Acc. sujet de l’infinitive"],["gen","Génitif"],["dat","Datif"],["abl","Ablatif"]];
+const CL={nom:"nominatif",voc:"vocatif",acc:"accusatif (pas sujet de l’infinitive)",accs:"accusatif, sujet de l’infinitive",gen:"génitif",dat:"datif",abl:"ablatif"};
+const INF=[["pr-a","Présent actif"],["pr-p","Présent passif"],["pf-a","Parfait actif"],["pf-p","Parfait passif"],["fu-a","Futur actif"],["fu-p","Futur passif"]];
+const TOOLS=[["verb","Verbe conjugué","souligner (sans l’analyser)"],["br","Crochets","touche l’espace juste avant le 1er mot, puis juste après le dernier"],["ov","Groupe prépositionnel","ovale : 1er puis dernier mot"],["eras","Gomme","effacer un mot"]];
+const NAMES={verb:"Verbe conjugué",inf:"Infinitif",br:"Crochets",ov:"Groupes prépositionnels",cas:"Cas"};
+const HINT={verb:"Souligne seulement le verbe conjugué : l’infinitif se colore avec un autre outil.",inf:"Repère le ou les mots de l’infinitif.",inf2:"Les mots sont bons, mais pas la couleur : regarde le temps (bleu, orange, vert) et la voix (foncé ou clair).",br:"Le crochet ouvrant se place avant le sujet de l’infinitive, le fermant après l’infinitif.",ov:"Chaque préposition avec les mots qu’elle introduit.",cas:"Colorie chaque nom selon son cas. L’accusatif sujet de l’infinitive a sa propre couleur."};
+const REL={pr:"simultanée",pf:"antérieure",fu:"postérieure"},TNM={pr:"présent",pf:"parfait",fu:"futur"};
+const V={
+dico:"*dico*, *is*, *ere*, *dixi*, *dictum* : dire",beatus:"*beatus*, *a*, *um* : heureux",Marcus:"*Marcus*, *i* (M) : Marcus",Cornelia:"*Cornelia*, *ae* (F) : Cornélie",
+sum:"!*sum*, *es*, *esse*, *fui*, *fore* : /",nuntio:"*nuntio*, *as*, *are*, *avi*, *atum* : annoncer",venio:"*venio*, *is*, *ire*, *veni*, *ventum* : venir",
+puto:"*puto*, *as*, *are*, *avi*, *atum* : penser, croire",credo:"*credo*, *is*, *ere*, *credidi*, *creditum* : croire",respondeo:"*respondeo*, *es*, *ere*, *respondi*, *responsum* : répondre",
+spero:"*spero*, *as*, *are*, *avi*, *atum* : espérer",vos:"*vos* : vous (accusatif)",amicus:"*amicus*, *i* (M) : ami",tuus:"*tuus*, *a*, *um* : ton, ta, tes",
+malo:"*malo*, *mavis*, *malle*, *malui* : préférer",Gallus:"*Gallus*, *i* (M) : Gaulois",Roma:"*Roma*, *ae* (F) : Rome",oppugno:"*oppugno*, *as*, *are*, *avi*, *atum* : attaquer",
+Romanus:"*Romanus*, *a*, *um* : romain ; au masc. : un Romain",vinco:"*vinco*, *is*, *ere*, *vici*, *victum* : vaincre",veto:"*veto*, *as*, *are*, *vetui*, *vetitum* : interdire",
+servus:"*servus*, *i* (M) : esclave",ancilla:"*ancilla*, *ae* (F) : servante",interficio:"*interficio*, *is*, *ere*, *interfeci*, *interfectum* : tuer",
+explorator:"*explorator*, *oris* (M) : éclaireur",collis:"*collis*, *is* (M) : colline",hostis:"*hostis*, *is* (M) : ennemi",urbs:"*urbs*, *urbis* (F) : ville",
+capio:"*capio*, *is*, *ere*, *cepi*, *captum* : prendre",eo:"*eo*, *is*, *ire*, *ii*, *itum* : aller",ab:"!*a* / *ab* : /",teneo:"*teneo*, *es*, *ere*, *tenui*, *tentum* : tenir",
+Caesar:"*Caesar*, *aris* (M) : César",mitto:"*mitto*, *is*, *ere*, *misi*, *missum* : envoyer",iubeo:"*iubeo*, *es*, *ere*, *iussi*, *iussum* : ordonner",
+ante:"!*ante* : /",proelium:"*proelium*, *ii* (N) : bataille",augur:"*augur*, *uris* (M) : augure",nonnumquam:"!*nonnumquam* : /",
+exta:"*exta*, *orum* (N pl.) : entrailles (de la victime)",laetus:"!*laetus*, *a*, *um* : / (à chercher dans le Gaffiot)",non:"!*non* : /",gaudeo:"*gaudeo*, *es*, *ere*, *gavisus sum* : se réjouir",
+postquam:"!*postquam* : /",obses:"*obses*, *idis* (M/F) : otage",ex:"!*e* / *ex* : /",carcer:"*carcer*, *eris* (M) : prison",evado:"*evado*, *is*, *ere*, *evasi*, *evasum* : s’évader",
+dux:"*dux*, *ducis* (M) : chef",custos:"*custos*, *odis* (M) : gardien",neco:"*neco*, *as*, *are*, *avi*, *atum* : tuer",filius:"*filius*, *ii* (M) : fils",
+magnus:"*magnus*, *a*, *um* : grand",praemium:"*praemium*, *ii* (N) : récompense",do:"*do*, *das*, *dare*, *dedi*, *datum* : donner",tibi:"*tibi* : datif de *tu* : à toi"};
+const SJ="**Concordance des temps au subjonctif** : si le verbe introducteur est au passé, pensez à la concordance avec le subjonctif **imparfait** (ou **plus-que-parfait** pour l’antériorité), attendu à l’écrit : « César ordonna que les éclaireurs fussent envoyés ». Après un passé composé, plus proche de l’oral, le subjonctif présent ne choque pas, mais il est normalement sanctionné (même s’il est préférable à un barbarisme). En revanche, après un passé simple, plus littéraire, la non-concordance stricte est vraiment très bizarre.";
+const AC="**Deux accusatifs dans l’infinitive (sujet et COD, sans groupe prépositionnel)** : s’il n’y a aucune ambiguïté possible, les Romains ne faisaient pas attention à l’ordre ; en revanche, quand c’est ambigu, la règle est : **l’accusatif sujet se place en premier**, avant l’accusatif COD.";
+const NT=d=>[].concat(d.nt||[],d.ac?[AC]:[],d.sj?[d.sj]:[]);
+const S=[
+{s:"Dicitis Marcum beatum esse.",verb:[0],inf:{3:"pr-a"},br:[1,3],ov:[],cas:{1:"accs",2:"accs"},tn:"pr",fr:"Vous dites que Marcus est heureux.",v:["dico","Marcus","beatus","sum"],at:"*beatum* est un **attribut du sujet de l’infinitif** : il fait partie du groupe sujet et s’accorde avec *Marcum* en cas (accusatif), en genre (masculin) et en nombre (singulier)."},
+{s:"Dixisti Corneliam beatam esse.",verb:[0],inf:{3:"pr-a"},br:[1,3],ov:[],cas:{1:"accs",2:"accs"},tn:"pr",p:1,fr:"Tu dis / as dit que Cornélie était heureuse.",at:"*beatam* est un **attribut du sujet de l’infinitif** : il fait partie du groupe sujet et s’accorde avec *Corneliam* en cas (accusatif), en genre (féminin) et en nombre (singulier).",v:["dico","Cornelia","beatus","sum"],nt:"Verbe introducteur au parfait : l’infinitif présent se traduit par un imparfait (« était »). Attention : *tu dis* (passé simple) est identique au présent ; *tu as dit* est le passé composé."},
+{s:"Nuntio Marcum venisse.",verb:[0],inf:{2:"pf-a"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pf",fr:"J’annonce que Marcus est venu.",v:["nuntio","Marcus","venio"]},
+{s:"Putant Marcum venire.",verb:[0],inf:{2:"pr-a"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pr",fr:"Ils pensent que Marcus vient.",v:["puto","Marcus","venio"]},
+{s:"Credidi Marcum respondisse.",verb:[0],inf:{2:"pf-a"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pf",p:1,fr:"Je crus / ai cru que Marcus avait répondu.",v:["credo","Marcus","respondeo"],nt:"Verbe introducteur au passé : l’infinitif parfait se traduit par un plus-que-parfait (« avait répondu »)."},
+{s:"Speramus vos beatos fore.",verb:[0],inf:{3:"fu-a"},br:[1,3],ov:[],cas:{1:"accs",2:"accs"},tn:"fu",fr:"Nous espérons que vous serez heureux.",at:"*beatos* est un **attribut du sujet de l’infinitif** : il fait partie du groupe sujet et s’accorde avec *vos* en cas (accusatif), en genre (masculin) et en nombre (pluriel).",v:["spero","vos","beatus","sum"],nt:"*fore* est l’infinitif futur de *sum*, en un seul mot."},
+{s:"Nuntiaveras amicos tuos venturos esse.",verb:[0],inf:{3:"fu-a",4:"fu-a"},grp:[[3,4]],br:[1,4],ov:[],cas:{1:"accs",2:"accs"},tn:"fu",p:1,fr:"Tu avais annoncé que tes amis viendraient.",v:["nuntio","amicus","tuus","venio"],nt:"*venturos esse* : infinitif futur actif en deux mots ; *venturos* s’accorde avec *amicos*. Verbe introducteur au passé : le futur devient un conditionnel."},
+{s:"Malui Marcum venire.",verb:[0],inf:{2:"pr-a"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pr",p:1,fr:"Je préférai / ai préféré que Marcus vînt.",v:["malo","Marcus","venio"],nt:"*malui* est le parfait de *malo*. Rappel : le Gaffiot ne donne pas la forme *malui* avec un renvoi à *malo* (comme on l’a vu avec les phrases sur l’exil de Cicéron) : il faut savoir la reconnaître soi-même.",sj:"**Subjonctif en français** : après « préférer que », il faut un subjonctif. Au passé simple (« je préférai »), la concordance parfaite demande l’imparfait du subjonctif : « *vînt* ». **L’accent circonflexe est essentiel** : sans lui, « vint » est un passé simple de l’indicatif (« il vint »), donc une grosse faute de mode ! Après un passé composé, plus proche de l’oral, le présent (« vienne ») ne choque pas, mais il est normalement sanctionné ; il reste préférable à un barbarisme (« vint »). Après un passé simple, la non-concordance stricte est vraiment très bizarre."},
+{s:"Nuntiatis Gallos Romam oppugnare.",verb:[0],inf:{3:"pr-a"},br:[1,3],ov:[],cas:{1:"accs",2:"acc"},tn:"pr",fr:"Vous annoncez que les Gaulois attaquent Rome.",ac:1,v:["nuntio","Gallus","Roma","oppugno"],nt:"Deux accusatifs : *Gallos* est le sujet de l’infinitif, *Romam* son COD."},
+{s:"Nuntias Gallos Romanos vicisse.",verb:[0],inf:{3:"pf-a"},br:[1,3],ov:[],cas:{1:"accs",2:"acc"},tn:"pf",fr:"Tu annonces que les Gaulois ont vaincu les Romains.",ac:1,v:["nuntio","Gallus","Romanus","vinco"],nt:"Deux accusatifs : le sens et l’ordre (sujet – COD – verbe) les distinguent."},
+{s:"Veto servos interfici.",verb:[0],inf:{2:"pr-p"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pr",fr:"J’interdis que les esclaves soient tués.",v:["veto","servus","interficio"],nt:"Avec un verbe de volonté ou d’ordre, on traduit par un subjonctif."},
+{s:"Vetui ancillas interfici.",verb:[0],inf:{2:"pr-p"},br:[1,2],ov:[],cas:{1:"accs"},tn:"pr",p:1,fr:"J’interdis / ai interdit que les servantes fussent tuées.",v:["veto","ancilla","interficio"],nt:"Attention : *j’interdis* (passé simple) est identique au présent ; *j’ai interdit* est le passé composé.",sj:SJ},
+{s:"Exploratores nuntiaverunt collem ab hostibus teneri.",verb:[1],inf:{5:"pr-p"},br:[2,5],ov:[[3,4]],cas:{0:"nom",2:"accs",4:"abl"},tn:"pr",p:1,fr:"Les éclaireurs annoncèrent / ont annoncé que la colline était tenue par les ennemis.",v:["explorator","nuntio","collis","ab","hostis","teneo"],nt:["*ab hostibus* est un groupe prépositionnel : complément d’agent du passif *teneri*. Rappel : le complément d’agent se reconnaît à **a / ab + ablatif**.","« Tenir une colline » ne pose pas de problème en langage militaire, mais j’accepterais évidemment « occuper », par exemple."]},
+{s:"Puto urbem a hostibus captum iri.",verb:[0],inf:{4:"fu-p",5:"fu-p"},grp:[[4,5]],br:[1,5],ov:[[2,3]],cas:{1:"accs",3:"abl"},tn:"fu",fr:"Je pense que la ville sera prise par les ennemis.",v:["puto","urbs","hostis","capio","ab","eo"],nt:"*captum iri* : infinitif futur passif (supin + *iri*), en deux mots. *a hostibus* est un complément d’agent : rappel, il se reconnaît à **a / ab + ablatif**."},
+{s:"Caesar exploratores mitti jussit.",verb:[3],inf:{2:"pr-p"},br:[1,2],ov:[],cas:{0:"nom",1:"accs"},tn:"pr",p:1,fr:"César ordonna / a ordonné que des éclaireurs fussent envoyés.",sj:SJ,v:["Caesar","explorator","mitto","iubeo"],nt:"Avec un verbe d’ordre, l’infinitif ne marque pas vraiment le temps : on traduit par un subjonctif."},
+{s:"Ante proelium augures nonnumquam nuntiaverunt exta non laeta esse.",verb:[4],inf:{8:"pr-a"},br:[5,8],ov:[[0,1]],cas:{1:"acc",2:"nom",5:"accs",7:"accs"},tn:"pr",p:1,fr:"Avant la bataille, les augures annoncèrent parfois / ont parfois annoncé que les entrailles n’étaient pas favorables.",at:"*laeta* est un **attribut du sujet de l’infinitive** : il fait partie du groupe sujet et s’accorde avec *exta* en cas (accusatif), en genre (neutre) et en nombre (pluriel).",v:["ante","proelium","augur","nonnumquam","nuntio","exta","non","laetus","sum"],nt:["*ante proelium* est un groupe prépositionnel : *proelium* n’est ni sujet ni COD. *exta* est un neutre pluriel (nominatif et accusatif identiques) : ici accusatif sujet de l’infinitive, et *laeta* s’accorde avec lui.","Les **augures** sont des prêtres romains qui interprètent la volonté des dieux. Avant une bataille, on examinait les **entrailles** (*exta*) de la victime sacrifiée : leur aspect indiquait si les dieux étaient favorables ou non à l’action.","Attention : *laetus* ne se traduit pas ici par « heureux » (ce serait faux !). Voir le Gaffiot, *laetus*, sens 3 : on y trouve d’ailleurs un exemple avec *exta*."]},
+{s:"Gaudemus hostes urbem non cepisse.",verb:[0],inf:{4:"pf-a"},br:[1,4],ov:[],cas:{1:"accs",2:"acc"},tn:"pf",fr:"Nous nous réjouissons que les ennemis n’aient pas pris la ville.",v:["gaudeo","hostis","urbs","non","capio"],nt:["Deux accusatifs : *hostes* fait l’action de prendre (sujet), *urbem* la subit (COD).","*gaudeo* est un verbe de sentiment : je rappelle qu’en français il faut un **subjonctif** dans la subordonnée (« aient pris »)."],ac:1},
+{s:"Postquam obsides e carcere evaserunt, dux jussit custodes necari.",verb:[4,6],inf:{8:"pr-p"},br:[7,8],ov:[[2,3]],cas:{1:"nom",3:"abl",5:"nom",7:"accs"},tn:"pr",p:1,fr:"Après que les otages se furent évadés / se sont évadés de prison, le chef ordonna / a ordonné que les gardiens fussent mis à mort.",sj:SJ,v:["postquam","obses","ex","carcer","evado","dux","iubeo","custos","neco"],nt:["Ici, ne place les crochets que sur l’infinitive. *e carcere* est un groupe prépositionnel. *obsides* est le sujet de *evaserunt* (nominatif), pas de l’infinitive.","Je rappelle encore qu’en français *après que* est suivi d’un __temps composé__ de l’indicatif (pas de subjonctif). J’ai déjà indiqué le lien https://parler-francais.eklablog.com/apres-que-indicatif-a3704329 dans l’exercice des révisions estivales. Pour le passé surcomposé, que la concordance demanderait avec un verbe principal au passé composé, appliquez ce qui est dit sur son remplacement par un passé composé."]},
+{s:"Marci filium interfectum esse crediderunt.",verb:[4],inf:{2:"pf-p",3:"pf-p"},grp:[[2,3]],br:[0,3],ov:[],cas:{0:"gen",1:"accs"},tn:"pf",p:1,fr:"Ils crurent / ont cru que le fils de Marcus avait été tué.",v:["Marcus","filius","interficio","sum","credo"],nt:"Le groupe sujet de l’infinitive comprend le génitif : *Marci filium*. *interfectum esse* : infinitif parfait passif, en deux mots."},
+{s:"Marcus gaudet magnum praemium tibi datum esse.",verb:[1],inf:{5:"pf-p",6:"pf-p"},grp:[[5,6]],br:[2,6],ov:[],cas:{0:"nom",2:"accs",3:"accs",4:"dat"},tn:"pf",fr:"Marcus se réjouit qu’une grande récompense t’ait été donnée.",v:["Marcus","gaudeo","magnus","praemium","tibi","do"],nt:["Le groupe sujet est *magnum praemium*. *tibi* est un datif (complément de *datum esse*).","*gaudet* est un verbe de sentiment : je rappelle qu’en français il faut un **subjonctif** dans la subordonnée (« ait été donnée »)."]}
+];
+S.forEach(d=>{d.w=d.s.split(" ")});
+let n=0,tool=null,st,hist=[],ci=0,tries=0,done=false;
+const $=s=>document.querySelector(s);
+const it=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/__(.+?)__/g,"<u>$1</u>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const ul=a=>a.length?'<ul class="fbl">'+a.map(x=>"<li>"+it(x)+"</li>").join("")+"</ul>":"";
+const same=(a,b)=>a.length===b.length&&a.every(v=>b.includes(v));
+const cw=i=>S[n].w[i].replace(/[.,;]/g,"");
+const ws=a=>a.map(i=>"*"+cw(i)+"*").join(" ");
+const snap=()=>{hist.push(JSON.stringify({verb:[...st.verb],col:st.col,inf:st.inf,ov:st.ov,pend:st.pend,s:st.s,e:st.e}));if(hist.length>50)hist.shift()};
+function undo(){const h=hist.pop();if(!h)return;const o=JSON.parse(h);o.verb=new Set(o.verb);st=o;$("#fb").innerHTML="";draw()}
+function okt(d,id){
+ if(id==="verb")return "verbe conjugué : "+ws(d.verb)+".";
+ if(id==="inf"){const g={};Object.keys(d.inf).forEach(i=>(g[d.inf[i]]=g[d.inf[i]]||[]).push(+i));return Object.keys(g).map(c=>ws(g[c])+" : infinitif "+INF.find(x=>x[0]===c)[1].toLowerCase()).join(" ; ")+"."}
+ if(id==="br")return "[ "+d.w.slice(d.br[0],d.br[1]+1).map(x=>x.replace(/[.,;]/g,"")).join(" ")+" ] : proposition infinitive, qui dépend de *"+cw(d.verb[d.verb.length-1])+"*.";
+ if(id==="ov")return d.ov.length?"groupe"+(d.ov.length>1?"s":"")+" prépositionnel"+(d.ov.length>1?"s":"")+" : "+d.ov.map(r=>ws(range(r))).join(" ; ")+".":"pas de préposition dans cette phrase.";
+ return Object.keys(d.cas).map(i=>"*"+cw(i)+"* : "+CL[d.cas[i]]).join(" ; ")+"."+(d.at?" "+d.at:"")}
+const range=r=>{const a=[];for(let i=r[0];i<=r[1];i++)a.push(i);return a};
+const AST={pr:"en ce moment",pf:"autrefois",fu:"à l’avenir"};
+const cct=d=>"L’infinitif est au **"+TNM[d.tn]+"** : action "+REL[d.tn]+" par rapport au verbe introducteur *"+cw(d.verb[d.verb.length-1])+"*."+(d.tn!=="pr"||d.p?" Astuce : pour éviter une faute de temps, ajoute mentalement « "+AST[d.tn]+" » (par rapport au verbe introducteur).":"");
+const trans=d=>'<p class="tr">'+it(d.fr)+"</p>"+(d.fs?'<p>(ou, au passé simple : <span class="tr">'+it(d.fs)+"</span>)</p>":"");
+function init(){tries=0;done=false;hist=[];st={verb:new Set(),col:{},inf:{},ov:[],pend:null,s:null,e:null};$("#fb").innerHTML="";$("#cc").open=false;load()}
+function load(){
+ $("#sel").value=n;ci=S[n].p?1:0;
+ $("#voc").innerHTML=S[n].v.map(k=>V[k][0]==="!"?'<li class="rd">'+it(V[k].slice(1))+"</li>":"<li>"+it(V[k])+"</li>").join("");
+ draw();conc();
+}
+function tapGap(g){$("#fb").innerHTML="";snap();if(st.s===null||st.e!==null){st.s=g;st.e=null}else if(g>st.s)st.e=g-1;else st.s=g;draw()}
+function draw(){
+ const pr=id=>'aria-pressed="'+(tool===id)+'"';
+ $("#tools").innerHTML=TOOLS.map(t=>`<button data-id="${t[0]}" ${pr(t[0])}>${t[1]}<small>${t[2]}</small></button>`).join("");
+ $("#inf").innerHTML=INF.map(c=>`<button data-id="${c[0]}" ${pr(c[0])} style="background:var(--${c[0]})">${c[1]}</button>`).join("");
+ $("#cases").innerHTML=CASES.map(c=>`<button data-id="${c[0]}" ${pr(c[0])} style="background:var(--${c[0]})">${c[1]}</button>`).join("");
+ document.querySelectorAll("#tools button,#inf button,#cases button").forEach(b=>b.onclick=()=>{tool=b.dataset.id;st.pend=null;draw()});
+ let h="";const W=S[n].w;
+ W.forEach((w,i)=>{
+  if(tool==="br")h+=`<button class="gap" data-g="${i}">┆</button>`;
+  if(i===st.s)h+='<span class="br">[</span>';
+  if(st.ov.some(r=>r[0]===i))h+='<span class="ov">';
+  const c=[],f=st.inf[i];let bg="";
+  if(st.verb.has(i))c.push("v");if(st.pend===i)c.push("p");
+  if(f){c.push("i");if(f.endsWith("-p"))c.push("ps");bg=f}else if(st.col[i])bg=st.col[i];
+  h+=`<button data-i="${i}" class="${c.join(" ")}"${bg?` style="background:var(--${bg})"`:""}>${w}</button>`;
+  if(st.ov.some(r=>r[1]===i))h+="</span>";
+  if(i===st.e)h+='<span class="br">]</span>';
+ });
+ if(tool==="br")h+=`<button class="gap" data-g="${W.length}">┆</button>`;
+ $("#sent").innerHTML=h;
+ document.querySelectorAll("#sent button[data-i]").forEach(b=>b.onclick=()=>tap(+b.dataset.i));
+ document.querySelectorAll("#sent button[data-g]").forEach(b=>b.onclick=()=>tapGap(+b.dataset.g));
+}
+function tap(i){
+ if(done)return;
+ if(!tool){$("#fb").innerHTML='<p class="no">Choisis d’abord un outil.</p>';return}
+ $("#fb").innerHTML="";
+ if(tool==="br"){$("#fb").innerHTML='<p class="no">Pour les crochets, touche l’espace pointillé juste avant le 1er mot, puis juste après le dernier.</p>';return}
+ snap();
+ const G=(S[n].grp||[]).find(g=>g.includes(i))||[i];
+ if(tool==="verb"){st.verb.has(i)?st.verb.delete(i):st.verb.add(i)}
+ else if(tool==="ov"){
+  const k=st.ov.findIndex(r=>i>=r[0]&&i<=r[1]);
+  if(st.pend===null){if(k>=0)st.ov.splice(k,1);else st.pend=i}
+  else{const a=Math.min(st.pend,i),b=Math.max(st.pend,i);if(!st.ov.some(r=>a<=r[1]&&b>=r[0]))st.ov.push([a,b]);st.pend=null}
+ }
+ else if(tool==="eras"){st.verb.delete(i);delete st.col[i];G.forEach(j=>delete st.inf[j]);const k=st.ov.findIndex(r=>i>=r[0]&&i<=r[1]);if(k>=0)st.ov.splice(k,1);st.pend=null}
+ else if(INF.some(c=>c[0]===tool)){const rm=st.inf[i]===tool;G.forEach(j=>rm?delete st.inf[j]:st.inf[j]=tool)}
+ else{st.col[i]===tool?delete st.col[i]:st.col[i]=tool}
+ draw();
+}
+function conc(){
+ const d=S[n],p=ci;
+ const C=[["pf","Antérieur","avant le verbe introducteur","venisse",["est venu","était venu"],"Parfait"],["pr","Simultané","en même temps","venire",["vient","venait"],"Présent"],["fu","Postérieur","après","venturum esse",["viendra","viendrait"],"Futur"]];
+ const ax=["←","● verbe introducteur","→"];
+ let h=ax.map(a=>`<div class="ax">${a}</div>`).join("");
+ h+=C.map(c=>`<div class="col ${d.tn===c[0]?"me":""}"><h4 style="background:var(--${c[0]}-a)">${c[1]}</h4><em>${c[2]}</em><i>${c[3]}</i><br><span class="chip" style="background:var(--${c[0]}-a)">inf. ${c[5].toLowerCase()}</span><br>« Il ${p?"a dit":"dit"} que Marcus <b>${c[4][p]}</b> »${d.tn===c[0]?"<br><b>← cette phrase</b>":""}</div>`).join("");
+ $("#tl").innerHTML='<div class="tl">'+h+"</div>";
+ $("#c0").setAttribute("aria-pressed",!p);$("#c1").setAttribute("aria-pressed",!!p);
+}
+$("#c0").onclick=()=>{ci=0;conc()};$("#c1").onclick=()=>{ci=1;conc()};
+$("#chk").onclick=()=>{
+ if(done)return;tries++;
+ const d=S[n],ovs=a=>a.map(r=>r.join("-")).sort();
+ const ik=Object.keys(d.inf),sk=Object.keys(st.inf);
+ const infKeys=same(ik,sk),infOk=infKeys&&ik.every(k=>st.inf[k]===d.inf[k]);
+ const casOk=Object.keys(d.cas).every(k=>st.col[k]===d.cas[k])&&Object.keys(st.col).every(k=>d.cas[k]);
+ const r={verb:same([...st.verb],d.verb),inf:infOk,br:st.s===d.br[0]&&st.e===d.br[1],ov:same(ovs(st.ov),ovs(d.ov)),cas:casOk};
+ let k=0,h="";
+ Object.keys(r).forEach(id=>{
+  if(r[id])k++;
+  const em=id==="ov"&&d.ov.length===0;
+  const bad=[...new Set([...Object.keys(d.cas),...Object.keys(st.col)])].filter(x=>st.col[x]!==d.cas[x]).map(x=>cw(x));
+  const hint=em?"Il n’y en a pas dans cette phrase : ne marque rien.":(id==="inf"&&infKeys?HINT.inf2:id==="cas"?"à revoir (non colorié ou mauvaise couleur) : <b>"+bad.join(", ")+"</b>. "+HINT.cas+(d.at?" "+it(d.at):""):HINT[id]);
+  h+=`<div class="ck ${r[id]?"good":"no"}">${r[id]?"✓ ":"✗ "}${NAMES[id]} : ${r[id]?it(okt(d,id)):hint}</div>`;
+ });
+ const wrong=Object.keys(r).filter(id=>!r[id]).map(id=>NAMES[id].toLowerCase());
+ if(!wrong.length){$("#fb").innerHTML=h+trans(d)+ul([cct(d)].concat(NT(d)))+"<p><b>5 / 5</b></p>";$("#cc").open=true;done=true;return}
+ if(tries<2){$("#fb").innerHTML='<p class="no"><b>Tu as fait une erreur sur : '+wrong.join(", ")+'.</b> Essaie de corriger.</p>'+h;return}
+ showSol('<p class="no"><b>Toujours une erreur sur : '+wrong.join(", ")+'.</b> Voici le corrigé ('+k+' / 5 à ton dernier essai).</p>');
+};
+function showSol(pre){
+ snap();const d=S[n];
+ st={verb:new Set(d.verb),col:Object.assign({},d.cas),inf:Object.assign({},d.inf),ov:d.ov.map(r=>r.slice()),pend:null,s:d.br[0],e:d.br[1]};
+ draw();
+ const L=["verb","inf","br","ov","cas"].map(k=>okt(d,k));L.push(cct(d),...NT(d));
+ $("#fb").innerHTML=(pre||"")+trans(d)+ul(L);
+ $("#cc").open=true;done=true;
+}
+$("#sol").onclick=()=>showSol();
+$("#und").onclick=undo;$("#rst").onclick=init;
+$("#sel").innerHTML=S.map((d,i)=>`<option value="${i}">${i+1}. ${d.w.slice(0,3).join(" ")}…</option>`).join("");
+$("#sel").onchange=e=>{n=+e.target.value;init()};
+$("#prev").onclick=()=>{n=(n+S.length-1)%S.length;init()};
+$("#next").onclick=()=>{n=(n+1)%S.length;init()};
+init();
+</script>
+</body>
+</html>
